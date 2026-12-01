@@ -31,7 +31,7 @@ jobs:
     - name: Download and extract Image Builder
       run: |
         wget -O /tmp/imagebuilder.tar.xz $DOWNLOAD_URL
-        sudo tar -C /tmp -xvf /tmp/imagebuilder.tar.xz
+        tar -C /tmp -xvf /tmp/imagebuilder.tar.xz
 
     - name: Set Image Builder root directory
       run: |
@@ -55,24 +55,24 @@ jobs:
     - name: Copy files
       run: |
         # Creator folders
-        sudo mkdir -p $ROOT_DIRECTORY/files/etc/uci-defaults
-        sudo mkdir -p $ROOT_DIRECTORY/packages
+        mkdir -p $ROOT_DIRECTORY/files/etc/uci-defaults
+        mkdir -p $ROOT_DIRECTORY/packages
         # Copy custom setting file
-        sudo cp $UCI_CUSTOM_FILE $ROOT_DIRECTORY/files/etc/uci-defaults
+        cp $UCI_CUSTOM_FILE $ROOT_DIRECTORY/files/etc/uci-defaults
         # Copy packages list
-        sudo cp $PACKAGES_LIST_FILE $ROOT_DIRECTORY/files/packages.list
+        cp $PACKAGES_LIST_FILE $ROOT_DIRECTORY/files/packages.list
         # Copy ipk files
-        sudo cp $PACKAGES_FOLDER/*.ipk $ROOT_DIRECTORY/packages
+        cp $PACKAGES_FOLDER/*.ipk $ROOT_DIRECTORY/packages
 
     - name: Compile firmware
       run: |
         cd $ROOT_DIRECTORY
         PACKAGES=$(cat $ROOT_DIRECTORY/files/packages.list | tr '\n' ' ')
-        sudo make image PROFILE="$PROFILE" PACKAGES="$PACKAGES" FILES="files" FORCE=1
+        make image PROFILE="$PROFILE" PACKAGES="$PACKAGES" FILES="files"
         echo "FILE_DATE=$(date +"%Y%m%d%H%M")" >> $GITHUB_ENV
         # Organize files
-        sudo mkdir -p /tmp/bin_firmware
-        sudo find bin -type f -exec sudo cp {} /tmp/bin_firmware/ \;
+        mkdir -p /tmp/bin_firmware
+        find bin -type f -exec sudo cp {} /tmp/bin_firmware/ \;
 
     - name: Upload firmware
       uses: actions/upload-artifact@v4
