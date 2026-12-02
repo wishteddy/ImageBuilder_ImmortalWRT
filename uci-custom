@@ -7,12 +7,9 @@
 # root_password=""
 # lan_ip_address="192.168.123.1"
 #
-# pppoe_username="123"
-# pppoe_password="456"
-# wan_device="eth0"
+# pppoe_username=""
+# pppoe_password=""
 #
-# ttyd_auto_login="/bin/login -f root"
-# shell="/bin/bash"
 
 # log potential errors
 exec >/tmp/setup.log 2>&1
@@ -49,16 +46,6 @@ if [[ -n "$pppoe_username" && -n "$pppoe_password" ]]; then
   uci set network.wan.password="$pppoe_password"
   uci set network.wan.ipv6="auto"
   uci commit network
-fi
-
-# Configure ttyd
-if [[ -n "$ttyd_auto_login" ]]; then
-  uci set ttyd.@ttyd[0].command="$ttyd_auto_login"
-  uci commit ttyd
-fi
-
-if [[ -n "$shell" ]]; then
-  sed -i 's|/bin/ash|'"$shell"'|g' /etc/passwd
 fi
 
 echo "All done!"
