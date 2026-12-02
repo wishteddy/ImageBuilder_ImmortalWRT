@@ -1,16 +1,16 @@
-name: ImmortalWrt Image Builder (OpenWrt 24)
+name: OpenWrt Image Builder (OpenWrt 25.12.6)
 on:
   push:
     branches: [ "master" ]
   workflow_dispatch:
 
 env:
-  PROFILE: generic
+  PROFILE: cmcc_rax3000m
   UCI_CUSTOM_FILE: uci-custom
   PACKAGES_LIST_FILE: packages.list
   PACKAGES_FOLDER: packages
   # ROOTFS_PARTSIZE: 512   # Reconfigure the rootfs partition size (for x86 build only), variable set in MB
-  DOWNLOAD_URL: https://downloads.immortalwrt.org/releases/24.10.0/targets/x86/64/immortalwrt-imagebuilder-24.10.0-x86-64.Linux-x86_64.tar.zst
+  DOWNLOAD_URL: https://downloads.openwrt.org/releases/25.12.6/targets/mediatek/filogic/openwrt-imagebuilder-25.12.6-mediatek-filogic.Linux-x86_64.tar.zst
   TZ: Asia/Shanghai
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v6
 
     - name: Initialization environment
       env:
@@ -62,7 +62,7 @@ jobs:
         # Copy packages list
         sudo cp $PACKAGES_LIST_FILE $ROOT_DIRECTORY/files/packages.list
         # Copy ipk files
-        sudo cp $PACKAGES_FOLDER/*.ipk $ROOT_DIRECTORY/packages
+        # sudo cp $PACKAGES_FOLDER/*.ipk $ROOT_DIRECTORY/packages
 
     - name: Compile firmware
       run: |
@@ -75,7 +75,7 @@ jobs:
         sudo find bin -type f -exec sudo cp {} /tmp/bin_firmware/ \;
 
     - name: Upload firmware
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: ImmortalWrt-firmware-${{ env.PROFILE }}-${{ env.FILE_DATE }}
         path: /tmp/bin_firmware
