@@ -1,4 +1,4 @@
-name: ImmortalWrt Image Builder
+name: imagebuilder-ImmortalWRT-23.05.7-cmcc_rax3000m
 on:
   push:
     branches: [ "master" ]
