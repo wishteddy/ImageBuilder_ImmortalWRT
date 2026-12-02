@@ -26,7 +26,8 @@ jobs:
         DEBIAN_FRONTEND: noninteractive
       run: |
         sudo apt-get update
-        sudo apt-get install -y build-essential file libncurses-dev zlib1g-dev gawk git gettext libssl-dev xsltproc rsync wget unzip python3
+        sudo apt-get install -y build-essential file rsync libncurses-dev zlib1g-dev \
+        libssl-dev gawk git gettext xsltproc wget unzip python3 xz-utils qemu-utils genisoimage
 
     - name: Download and extract Image Builder
       run: |
