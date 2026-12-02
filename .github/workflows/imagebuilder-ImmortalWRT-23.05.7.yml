@@ -78,7 +78,7 @@ jobs:
     - name: Upload firmware
       uses: actions/upload-artifact@v6
       with:
-        name: ImmortalWrt-firmware-${{ env.PROFILE }}-${{ env.FILE_DATE }}
+        name: ImmortalWrt-23.05.7-${{ env.PROFILE }}-${{ env.FILE_DATE }}
         path: /tmp/bin_firmware
 
     - name: Delete workflow runs
