@@ -3,14 +3,23 @@ on:
   push:
     branches: [ "master" ]
   workflow_dispatch:
-
+    inputs:
+      device:
+        description: "选择要构建的设备"
+        required: true
+        default: generic-x86-64
+        type: choice
+        options:
+          - generic-x86-64
+          - cmcc_rax3000m
+          - friendlyarm_nanopi-r4se
 env:
-  PROFILE: generic
+  # PROFILE: generic
   UCI_CUSTOM_FILE: uci-custom
   PACKAGES_LIST_FILE: packages.list
   PACKAGES_FOLDER: packages
   # ROOTFS_PARTSIZE: 512   # Reconfigure the rootfs partition size (for x86 build only), variable set in MB
-  DOWNLOAD_URL: https://downloads.immortalwrt.org/releases/23.05.7/targets/x86/64/immortalwrt-imagebuilder-23.05.7-x86-64.Linux-x86_64.tar.xz
+  # DOWNLOAD_URL: https://downloads.immortalwrt.org/releases/23.05.7/targets/x86/64/immortalwrt-imagebuilder-23.05.7-x86-64.Linux-x86_64.tar.xz
   TZ: Asia/Shanghai
 
 jobs:
@@ -20,6 +29,26 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v6
+
+    - name: Set device config
+      run: |
+        case "${{ github.event.inputs.device || 'generic-x86-64' }}" in
+          generic-x86-64)
+            echo "PROFILE=generic" >> $GITHUB_ENV
+            echo "DOWNLOAD_URL=https://downloads.immortalwrt.org/releases/23.05.7/targets/x86/64/immortalwrt-imagebuilder-23.05.7-x86-64.Linux-x86_64.tar.xz" >> $GITHUB_ENV
+            ;;
+          cmcc_rax3000m)
+            echo "PROFILE=cmcc_rax3000m" >> $GITHUB_ENV
+            echo "DOWNLOAD_URL=https://downloads.immortalwrt.org/releases/23.05.7/targets/mediatek/filogic/immortalwrt-imagebuilder-23.05.7-mediatek-filogic.Linux-x86_64.tar.xz" >> $GITHUB_ENV
+            ;;
+          friendlyarm_nanopi-r4se)
+            echo "PROFILE=friendlyarm_nanopi-r4se" >> $GITHUB_ENV
+            echo "DOWNLOAD_URL=https://downloads.immortalwrt.org/releases/23.05.7/targets/rockchip/armv8/immortalwrt-imagebuilder-23.05.7-rockchip-armv8.Linux-x86_64.tar.xz" >> $GITHUB_ENV
+            ;;
+          *)
+            echo "Unknown device: ${{ github.event.inputs.device }}" >&2; exit 1
+            ;;
+        esac
 
     - name: Initialization environment
       env:
