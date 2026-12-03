@@ -21,8 +21,8 @@ on:
           
 env:
   UCI_CUSTOM_FILE: uci-custom
-  PACKAGES_LIST_FILE: packages.list
-  PACKAGES_FOLDER: packages
+  PACKAGES_LIST_FILE: packages/${{ github.event.inputs.device || 'generic-x86-64' }}/packages.list
+  PACKAGES_FOLDER: packages/${{ github.event.inputs.device || 'generic-x86-64' }}/ipk
   ROOTFS_PARTSIZE: ${{ (github.event.inputs.device || 'generic-x86-64') == 'generic-x86-64' && github.event.inputs.rootfs_partsize || '' }}
   TZ: Asia/Shanghai
 
